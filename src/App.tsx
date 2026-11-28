@@ -114,7 +114,7 @@ export default function App() {
   const buyRebuild = (i: number) => gameRef.current?.buyRebuildCity(i);
 
   return (
-    <div ref={containerRef} className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-2 font-mono select-none overflow-x-hidden crt">
+    <div ref={containerRef} role="main" className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-2 font-mono select-none overflow-x-hidden crt">
       <div className="w-full max-w-[1020px] flex flex-col items-center">
         <header className="w-full flex flex-wrap items-center justify-between gap-2 px-2 py-2 mb-1 bg-slate-900/60 rounded-lg border border-slate-800 shadow-md backdrop-blur">
           <div className="flex items-center gap-3">
