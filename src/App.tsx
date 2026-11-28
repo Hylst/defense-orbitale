@@ -138,7 +138,7 @@ export default function App() {
             <button onClick={toggleFxBtn} className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-all ${fxMuted ? 'bg-slate-800/80 text-slate-500 border-slate-700' : 'bg-fuchsia-950/40 text-fuchsia-300 border-fuchsia-500/50 shadow-sm shadow-fuchsia-500/10 hover:border-fuchsia-400'}`}>
               <span>🔊</span><span className="hidden sm:inline">Effets</span><span className="text-[10px] opacity-75">{fxMuted ? 'OFF' : 'ON'}</span>
             </button>
-            <button onClick={toggleFullscreen} className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all shadow-sm">
+            <button onClick={toggleFullscreen} aria-label={isFullscreen ? 'Quitter le plein écran' : 'Passer en plein écran'} className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all shadow-sm">
               <span>{isFullscreen ? '🗗' : '⛶'}</span><span className="hidden sm:inline">{isFullscreen ? 'Réduire' : 'Plein écran'}</span>
             </button>
           </div>
