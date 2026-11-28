@@ -123,7 +123,7 @@ export default function App() {
               <h1 className="text-xl font-bold tracking-widest bg-gradient-to-r from-sky-400 via-teal-300 to-fuchsia-400 bg-clip-text text-transparent">DÉFENSE ORBITALE</h1>
               <div className="text-[10px] text-slate-400 tracking-wider uppercase">
                 {hud.phase === 'playing' ? (
-                  <span className="text-emerald-400 font-bold animate-pulse">● Secteur {hud.level.number} — {hud.level.name}</span>
+                  <span className="text-emerald-400 font-bold animate-pulse">● Secteur {hud.level.number} : {hud.level.name}</span>
                 ) : hud.phase === 'shop' ? (
                   <span className="text-amber-400 font-bold animate-pulse">● Laboratoire d'Armement</span>
                 ) : <span>Système Opérationnel</span>}
@@ -239,7 +239,7 @@ export default function App() {
                   </div>
                 )}
 
-                <div className="text-xs uppercase tracking-widest font-bold text-slate-400 pb-1 border-b border-slate-800 mb-2 text-left">Améliorations Systémiques — Crédits: <span className="text-amber-400">⚡ {hud.credits}</span></div>
+                <div className="text-xs uppercase tracking-widest font-bold text-slate-400 pb-1 border-b border-slate-800 mb-2 text-left">Améliorations Systémiques : Crédits: <span className="text-amber-400">⚡ {hud.credits}</span></div>
                 <div className="space-y-2 mb-4 overflow-y-auto pr-1 text-left">
                   <UpgradeRow icon="💥" title="Rayon d'Explosion" desc="+15% de surface d'interception." level={hud.upgrades.explosionRadiusLevel} cost={gameRef.current?.getUpgradeCost('radius') || 0} credits={hud.credits} onClick={() => buyUp('radius')} color="sky" />
                   <UpgradeRow icon="⚡" title="Vitesse des Intercepteurs" desc="+25% de vélocité." level={hud.upgrades.missileSpeedLevel} cost={gameRef.current?.getUpgradeCost('speed') || 0} credits={hud.credits} onClick={() => buyUp('speed')} color="fuchsia" />
