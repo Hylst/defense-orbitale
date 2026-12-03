@@ -31,8 +31,19 @@ export default function App() {
   const [menuView, setMenuView] = useState<'main' | 'scores'>('main');
 
   useEffect(() => {
-    const saved = localStorage.getItem('defense-orbitale-leaderboard');
-    if (saved) setLeaderboard(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem('defense-orbitale-leaderboard');
+      if (!saved) return;
+      const parsed: unknown = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        setLeaderboard(parsed.filter((entry): entry is { name: string; score: number } =>
+          !!entry && typeof entry === 'object'
+          && typeof (entry as { name?: unknown }).name === 'string'
+          && typeof (entry as { score?: unknown }).score === 'number'));
+      }
+    } catch {
+      // Sauvegarde illisible : on repart sur un classement vide.
+    }
   }, []);
 
   useEffect(() => {
