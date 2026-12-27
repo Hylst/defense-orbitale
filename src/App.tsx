@@ -341,7 +341,7 @@ export default function App() {
         </footer>
 
         <div className="w-full mt-3 text-center text-[11px] text-slate-500 font-semibold tracking-wider">
-          Créateur de l'app : <span className="text-sky-400 font-bold">Geoffroy Streit (Hylst)</span> avec l'aide d'une <span className="text-fuchsia-400 font-bold">IA</span>
+          Créateur de l'app : <span className="text-sky-400 font-bold">Geoffroy Streit (Hylst)</span> avec l'aide d'une <span className="text-fuchsia-400 font-bold">IA</span> · Graphismes générés par IA
         </div>
       </div>
     </div>
